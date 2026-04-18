@@ -1,9 +1,7 @@
--- / Locals
 local Workspace = game:GetService("Workspace")
 local Player = game:GetService("Players").LocalPlayer
 local Mouse = Player:GetMouse()
 
--- / Services
 local UserInputService = game:GetService("UserInputService")
 local TextService = game:GetService("TextService")
 local TweenService = game:GetService("TweenService")
@@ -12,7 +10,6 @@ local CoreGuiService = game:GetService("CoreGui")
 local ContentService = game:GetService("ContentProvider")
 local TeleportService = game:GetService("TeleportService")
 
--- / Tween table & function
 local TweenTable = {
     Default = {
         TweenInfo.new(0.17, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 0, false, 0)
@@ -30,7 +27,6 @@ local CreateTween = function(name, speed, style, direction, loop, reverse, delay
     TweenTable[name] = TweenInfo.new(speed, style, direction, loop, reverse, delay)
 end
 
--- / Dragging
 local drag = function(obj, latency)
     obj = obj
     latency = latency or 0.06
@@ -116,73 +112,73 @@ function library:Rejoin()
     TeleportService:TeleportToPlaceInstance(library:GetPlaceId(), library:GetJobId(), library:GetUserId())
 end
 
-function library:Copy(input) -- only works with synapse
+function library:Copy(input)
     if syn then
         syn.write_clipboard(input)
     end
 end
 
 function library:GetDay(type)
-    if type == "word" then -- day in a full word
+    if type == "word" then
         return os.date("%A")
-    elseif type == "short" then -- day in a shortened word
+    elseif type == "short" then
         return os.date("%a")
-    elseif type == "month" then -- day of the month in digits
+    elseif type == "month" then
         return os.date("%d")
-    elseif type == "year" then -- day of the year in digits
+    elseif type == "year" then
         return os.date("%j")
     end
 end
 
 function library:GetTime(type)
-    if type == "24h" then -- time using a 24 hour clock
+    if type == "24h" then
         return os.date("%H")
-    elseif type == "12h" then -- time using a 12 hour clock
+    elseif type == "12h" then
         return os.date("%I")
-    elseif type == "minute" then -- time in minutes
+    elseif type == "minute" then
         return os.date("%M")
-    elseif type == "half" then -- what part of the day it is (AM or PM)
+    elseif type == "half" then
         return os.date("%p")
-    elseif type == "second" then -- time in seconds
+    elseif type == "second" then
         return os.date("%S")
-    elseif type == "full" then -- full time
+    elseif type == "full" then
         return os.date("%X")
-    elseif type == "ISO" then -- ISO / UTC ( 1min = 1, 1hour = 100)
+    elseif type == "ISO" then
         return os.date("%z")
-    elseif type == "zone" then -- time zone
+    elseif type == "zone" then
         return os.date("%Z") 
     end
 end
 
 function library:GetMonth(type)
-    if type == "word" then -- full month name
+    if type == "word" then
         return os.date("%B")
-    elseif type == "short" then -- month in shortened word
+    elseif type == "short" then
         return os.date("%b")
-    elseif type == "digit" then -- the months digit
+    elseif type == "digit" then
         return os.date("%m")
     end
 end
 
 function library:GetWeek(type)
-    if type == "year_S" then -- the number of the week in the current year (sunday first day)
+    if type == "year_S" then
         return os.date("%U")
-    elseif type == "day" then -- the week day
+    elseif type == "day" then
         return os.date("%w")
-    elseif type == "year_M" then -- the number of the week in the current year (monday first day)
+    elseif type == "year_M" then
         return os.date("%W")
     end
 end
 
 function library:GetYear(type)
-    if type == "digits" then -- the second 2 digits of the year
+    if type == "digits" then
         return os.date("%y")
-    elseif type == "full" then -- the full year
+    elseif type == "full" then
         return os.date("%Y")
     end
 end
 
-function library:UnlockFps(new) -- syn only
+function library:UnlockFps(new)
     if syn then
         setfpscap(new)
     end
@@ -419,18 +415,16 @@ function library:Watermark(text)
             wait(.1)
             TweenService:Create(waterText, TweenTable["wm"], {TextTransparency = 0}):Play()
         end)()
-
+    
         local NewWatermarkFunctions = {}
         function NewWatermarkFunctions:Hide()
             edge.Visible = false
             return NewWatermarkFunctions
         end
-        --
         function NewWatermarkFunctions:Show()
             edge.Visible = true
             return NewWatermarkFunctions
         end
-        --
         function NewWatermarkFunctions:Text(new)
             new = new or text
             waterText.Text = new
@@ -446,7 +440,6 @@ function library:Watermark(text)
     
             return NewWatermarkFunctions
         end
-        --
         function NewWatermarkFunctions:Remove()
             Watermark:Destroy()
             return NewWatermarkFunctions
@@ -458,12 +451,10 @@ function library:Watermark(text)
         edge.Visible = false
         return WatermarkFunctions
     end
-    --
     function WatermarkFunctions:Show()
         edge.Visible = true
         return WatermarkFunctions
     end
-    --
     function WatermarkFunctions:Text(new)
         new = new or text
         waterText.Text = new
@@ -478,7 +469,6 @@ function library:Watermark(text)
 
         return WatermarkFunctions
     end
-    --
     function WatermarkFunctions:Remove()
         Watermark:Destroy()
         return WatermarkFunctions
@@ -732,7 +722,7 @@ function library:Introduction()
     bar.Parent = barFolder
     bar.BackgroundColor3 = Color3.fromRGB(159, 115, 255)
     bar.BackgroundTransparency = 0.200
-    bar.Size = UDim2.new(0, 0, 0, 1)
+    bar.Size = UDim2.new(0, 298, 0, 1)
     
     barCorner.CornerRadius = UDim.new(0, 2)
     barCorner.Name = "barCorner"
@@ -1147,24 +1137,20 @@ function library:Init(key)
                 label.Text = text
                 return LabelFunctions
             end
-            --
             function LabelFunctions:Remove()
                 label:Destroy()
                 return LabelFunctions
             end
-            --
             function LabelFunctions:Hide()
                 label.Visible = false
                 UpdatePageSize()
                 return LabelFunctions
             end
-            --
             function LabelFunctions:Show()
                 label.Visible = true
                 UpdatePageSize()
                 return LabelFunctions
             end
-            --
             function LabelFunctions:Align(new)
                 new = new or "le"
                 if new:lower():find("le") then
@@ -1295,7 +1281,6 @@ function library:Init(key)
 
             UpdatePageSize()
 
-            --
             local ButtonFunctions = {}
             function ButtonFunctions:AddButton(text, callback_2)
                 if Amnt < 4 then
@@ -1352,8 +1337,6 @@ function library:Init(key)
                     buttonLabel.TextColor3 = Color3.fromRGB(190, 190, 190)
                     buttonLabel.TextSize = 14.000
                     buttonLabel.RichText = true
-
-                    UpdatePageSize()
         
                     button.MouseEnter:Connect(function()
                         TweenService:Create(button, TweenTable["hover"], {BackgroundColor3 = Color3.fromRGB(60, 60, 60)}):Play()
@@ -1379,32 +1362,27 @@ function library:Init(key)
 
                         return ButtonFunctions2
                     end
-                    --
                     function ButtonFunctions2:Hide()
                         button.Visible = false
 
                         return ButtonFunctions2
                     end
-                    --
                     function ButtonFunctions2:Show()
                         button.Visible = true
 
                         return ButtonFunctions2
                     end
-                    --
                     function ButtonFunctions2:Text(text)
                         text = text or "button new text"
                         buttonLabel.Text = text
 
                         return ButtonFunctions2
                     end
-                    --
                     function ButtonFunctions2:Remove()
                         button:Destroy()
 
                         return ButtonFunctions2
                     end
-                    --
                     function ButtonFunctions2:SetFunction(new)
                         new = new or function() end
                         callback_2 = new
@@ -1417,38 +1395,32 @@ function library:Init(key)
                 end
                 return ButtonFunctions
             end
-            --
             function ButtonFunctions:Fire()
                 callback()
 
                 return ButtonFunctions
             end
-            --
             function ButtonFunctions:Hide()
                 button.Visible = false
 
                 return ButtonFunctions
             end
-            --
             function ButtonFunctions:Show()
                 button.Visible = true
 
                 return ButtonFunctions
             end
-            --
             function ButtonFunctions:Text(text)
                 text = text or "button new text"
                 buttonLabel.Text = text
 
                 return ButtonFunctions
             end
-            --
             function ButtonFunctions:Remove()
                 button:Destroy()
 
                 return ButtonFunctions
             end
-            --
             function ButtonFunctions:SetFunction(new)
                 new = new or function() end
                 callback = new
@@ -1457,7 +1429,6 @@ function library:Init(key)
             end
             return ButtonFunctions
         end
-        --
 
         function Components:NewSection(text)
             text = text or "section"
@@ -1483,6 +1454,12 @@ function library:Init(key)
             sectionLayout.VerticalAlignment = Enum.VerticalAlignment.Center
             sectionLayout.Padding = UDim.new(0, 4)
 
+            leftBar.Name = "leftBar"
+            leftBar.Parent = sectionFrame
+            leftBar.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+            leftBar.BorderSizePixel = 0
+            leftBar.Position = UDim2.new(0, 0, 0.479166657, 0)
+            leftBar.Size = UDim2.new(0, 150, 0, 1)
 
             sectionLabel.Name = "sectionLabel"
             sectionLabel.Parent = sectionFrame
@@ -1539,11 +1516,8 @@ function library:Init(key)
                 sectionFrame:Destroy()
                 return SectionFunctions
             end
-            --
             return SectionFunctions
         end
-
-        --
 
         function Components:NewToggle(text, default, callback)
             text = text or "toggle"
@@ -1685,17 +1659,14 @@ function library:Init(key)
                 toggleLabel.Text = new
                 return ToggleFunctions
             end
-            --
             function ToggleFunctions:Hide()
                 toggleButton.Visible = false
                 return ToggleFunctions
             end
-            --
             function ToggleFunctions:Show()
                 toggleButton.Visible = true
                 return ToggleFunctions
             end   
-            --         
             function ToggleFunctions:Change()
                 On = not On
                 local SizeOn = On and UDim2.new(0, 12, 0, 12) or UDim2.new(0, 0, 0, 0)
@@ -1705,12 +1676,10 @@ function library:Init(key)
                 callback(On)
                 return ToggleFunctions
             end
-            --
             function ToggleFunctions:Remove()
                 toggleButton:Destroy()
                 return ToggleFunction
             end
-            --
             function ToggleFunctions:Set(state)
                 On = state
                 local SizeOn = On and UDim2.new(0, 12, 0, 12) or UDim2.new(0, 0, 0, 0)
@@ -1720,7 +1689,6 @@ function library:Init(key)
                 callback(On)
                 return ToggleFunctions
             end
-            --
             local callback_t
             function ToggleFunctions:SetFunction(new)
                 new = new or function() end
@@ -1729,7 +1697,6 @@ function library:Init(key)
                 return ToggleFunctions
             end
             UpdatePageSize()
-            --
             function ToggleFunctions:AddKeybind(default_t)
                 callback_t = callback
                 default_t = default_t or Enum.KeyCode.P
@@ -1860,30 +1827,25 @@ function library:Init(key)
                     keybindButtonLabel.Text = new.Name
                     return ExtraKeybindFunctions
                 end
-                --
                 function ExtraKeybindFunctions:Fire()
                     callback_t(ChosenKey)
                     return ExtraKeybindFunctions
                 end
-                --
                 function ExtraKeybindFunctions:SetFunction(new)
                     new = new or function() end
                     callback_t = new
                     return ExtraKeybindFunctions 
                 end
-                --
                 function ExtraKeybindFunctions:Hide()
                     keybindFrame.Visible = false
                     return ExtraKeybindFunctions
                 end
-                --
                 function ExtraKeybindFunctions:Show()
                     keybindFrame.Visible = true
                     return ExtraKeybindFunctions
                 end
                 return ExtraKeybindFunctions and ToggleFunctions
             end
-
             if default then
                 toggleDesign.Size = UDim2.new(0, 12, 0, 12)
                 toggleDesign.BackgroundTransparency = 0
@@ -1926,18 +1888,17 @@ function library:Init(key)
             keybindButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
             keybindButton.BackgroundTransparency = 1.000
             keybindButton.Size = UDim2.new(0, 396, 0, 24)
-            keybindButton.AutoButtonColor = false
-            keybindButton.Font = Enum.Font.SourceSans
+            keybindButton.Font = Enum.Font.Code
             keybindButton.Text = ""
-            keybindButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+            keybindButton.TextColor3 = Color3.fromRGB(190, 190, 190)
             keybindButton.TextSize = 14.000
+            keybindButton.TextXAlignment = Enum.TextXAlignment.Left
 
             keybindLayout.Name = "keybindLayout"
             keybindLayout.Parent = keybindButton
             keybindLayout.FillDirection = Enum.FillDirection.Horizontal
             keybindLayout.SortOrder = Enum.SortOrder.LayoutOrder
             keybindLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-            keybindLayout.Padding = UDim.new(0, 4)
 
             keybindLabel.Name = "keybindLabel"
             keybindLabel.Parent = keybindButton
@@ -1948,7 +1909,6 @@ function library:Init(key)
             keybindLabel.Text = text
             keybindLabel.TextColor3 = Color3.fromRGB(190, 190, 190)
             keybindLabel.TextSize = 14.000
-            keybindLabel.TextWrapped = true
             keybindLabel.TextXAlignment = Enum.TextXAlignment.Left
             keybindLabel.RichText = true
 
@@ -1960,7 +1920,7 @@ function library:Init(key)
             keybindPadding.PaddingTop = UDim.new(0, 6)
 
             keybindFolder.Name = "keybindFolder"
-            keybindFolder.Parent = keybindFrame
+            keybindFolder.Parent = keybindButton
 
             keybindFolderLayout.Name = "keybindFolderLayout"
             keybindFolderLayout.Parent = keybindFolder
@@ -1968,7 +1928,7 @@ function library:Init(key)
             keybindFolderLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
             keybindFolderLayout.SortOrder = Enum.SortOrder.LayoutOrder
             keybindFolderLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-            keybindFolderLayout.Padding = UDim.new(0, 4)
+            keybindFolderLayout.Padding = UDim.new(0, 2)
 
             keybind.Name = "keybind"
             keybind.Parent = keybindFolder
@@ -2034,14 +1994,14 @@ function library:Init(key)
 
             keybindButtonLabel.Text = Shortcuts[default.Name] or default.Name
             CreateTween("keybind", 0.08)
-            
+
             local NewKeybindSize = TextService:GetTextSize(keybindButtonLabel.Text, keybindButtonLabel.TextSize, keybindButtonLabel.Font, Vector2.new(math.huge,math.huge))
             keybindButtonLabel.Size = UDim2.new(0, NewKeybindSize.X + 6, 0, 20)
             keybindBackground.Size = UDim2.new(0, NewKeybindSize.X + 6, 0, 20)
             keybind.Size = UDim2.new(0, NewKeybindSize.X + 8, 0, 22)
-            
+
             function ResizeKeybind()
-                NewKeybindSize = TextService:GetTextSize(keybindButtonLabel.Text, keybindButtonLabel.TextSize, keybindButtonLabel.Font, Vector2.new(math.huge,math.huge))
+                local NewKeybindSize = TextService:GetTextSize(keybindButtonLabel.Text, keybindButtonLabel.TextSize, keybindButtonLabel.Font, Vector2.new(math.huge,math.huge))
                 TweenService:Create(keybindButtonLabel, TweenTable["keybind"], {Size = UDim2.new(0, NewKeybindSize.X + 6, 0, 20)}):Play()
                 TweenService:Create(keybindBackground, TweenTable["keybind"], {Size = UDim2.new(0, NewKeybindSize.X + 6, 0, 20)}):Play()
                 TweenService:Create(keybind, TweenTable["keybind"], {Size = UDim2.new(0, NewKeybindSize.X + 8, 0, 22)}):Play()
@@ -2049,16 +2009,14 @@ function library:Init(key)
             keybindButtonLabel:GetPropertyChangedSignal("Text"):Connect(ResizeKeybind)
             ResizeKeybind()
 
-            local ChosenKey = default
-            keybindButton.MouseButton1Click:Connect(function()
-                keybindButtonLabel.Text = "..."
-                local InputWait = UserInputService.InputBegan:wait()
-                if UserInputService.WindowFocused and InputWait.KeyCode.Name ~= "Unknown" then
-                    local Result = Shortcuts[InputWait.KeyCode.Name] or InputWait.KeyCode.Name
-                    keybindButtonLabel.Text = Result
-                    ChosenKey = InputWait.KeyCode.Name
-                end
+            keybindButton.MouseEnter:Connect(function()
+                TweenService:Create(keybindLabel, TweenTable["hover"], {TextColor3 = Color3.fromRGB(210, 210, 210)}):Play()
             end)
+            keybindButton.MouseLeave:Connect(function()
+                TweenService:Create(keybindLabel, TweenTable["hover"], {TextColor3 = Color3.fromRGB(190, 190, 190)}):Play()
+            end)
+
+            local ChosenKey = default.Name
 
             keybind.MouseButton1Click:Connect(function()
                 keybindButtonLabel.Text = ". . ."
@@ -2082,803 +2040,543 @@ function library:Init(key)
                 end)
             end
 
-            UpdatePageSize()
-
             local KeybindFunctions = {}
+            function KeybindFunctions:SetKey(new)
+                new = new or ChosenKey.Name
+                ChosenKey = new.Name
+                keybindButtonLabel.Text = new.Name
+
+                return KeybindFunctions
+            end
             function KeybindFunctions:Fire()
                 callback(ChosenKey)
                 return KeybindFunctions
             end
-            --
             function KeybindFunctions:SetFunction(new)
                 new = new or function() end
                 callback = new
                 return KeybindFunctions 
             end
-            --
-            function KeybindFunctions:SetKey(new)
-                new = new or ChosenKey.Name
-                ChosenKey = new.Name
-                keybindButtonLabel.Text = new.Name
-                return KeybindFunctions
-            end
-            --
-            function KeybindFunctions:Text(new)
-                new = new or keybindLabel.Text
-                keybindLabel.Text = new
-                return KeybindFunctions
-            end
-            --
             function KeybindFunctions:Hide()
                 keybindFrame.Visible = false
                 return KeybindFunctions
             end
-            --
             function KeybindFunctions:Show()
                 keybindFrame.Visible = true
                 return KeybindFunctions
             end
+            UpdatePageSize()
             return KeybindFunctions
         end
-        --
-        function Components:NewTextbox(text, default, place, format, type, autoexec, autoclear, callback)
-            text = text or "text box"
+
+        function Components:NewTextbox(text, place, default, callback)
+            text = text or "textbox"
+            place = place or "input"
             default = default or ""
-            place = place or ""
-            format = format or "all" -- all, numbers, lower, upper
-            type = type or "small" -- small, medium, large
-            autoexec = autoexec or true
-            autoclear = autoclear or false
             callback = callback or function() end
 
-            if type == "small" then
-                local textboxFrame = Instance.new("Frame")
-                local textboxFolder = Instance.new("Folder")
-                local textboxFolderLayout = Instance.new("UIListLayout")
-                local textbox = Instance.new("Frame")
-                local textboxLayout = Instance.new("UIListLayout")
-                local textboxStraint = Instance.new("UISizeConstraint")
-                local textboxCorner = Instance.new("UICorner")
-                local textboxTwo = Instance.new("Frame")
-                local textboxTwoStraint = Instance.new("UISizeConstraint")
-                local textboxTwoGradient = Instance.new("UIGradient")
-                local textboxTwoCorner = Instance.new("UICorner")
-                local textBoxValues = Instance.new("TextBox")
-                local textBoxValuesStraint = Instance.new("UISizeConstraint")
-                local textboxTwoLayout = Instance.new("UIListLayout")
-                local textboxLabel = Instance.new("TextLabel")
-                local textboxPadding = Instance.new("UIPadding")
-                local textBoxValuesPadding = Instance.new("UIPadding")
-    
-                textboxFrame.Name = "textboxFrame"
-                textboxFrame.Parent = page
-                textboxFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxFrame.BackgroundTransparency = 1.000
-                textboxFrame.ClipsDescendants = true
-                textboxFrame.Size = UDim2.new(0, 396, 0, 24)
-    
-                textboxFolder.Name = "textboxFolder"
-                textboxFolder.Parent = textboxFrame
-    
-                textboxFolderLayout.Name = "textboxFolderLayout"
-                textboxFolderLayout.Parent = textboxFolder
-                textboxFolderLayout.FillDirection = Enum.FillDirection.Horizontal
-                textboxFolderLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
-                textboxFolderLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxFolderLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-                textboxFolderLayout.Padding = UDim.new(0, 4)
-    
-                textbox.Name = "textbox"
-                textbox.Parent = textboxFolder
-                textbox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
-                textbox.Size = UDim2.new(0, 133, 0, 22)
-    
-                textboxLayout.Name = "textboxLayout"
-                textboxLayout.Parent = textbox
-                textboxLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-    
-                textboxStraint.Name = "textboxStraint"
-                textboxStraint.Parent = textbox
-                textboxStraint.MinSize = Vector2.new(50, 22)
-    
-                textboxCorner.CornerRadius = UDim.new(0, 2)
-                textboxCorner.Name = "textboxCorner"
-                textboxCorner.Parent = textbox
-    
-                textboxTwo.Name = "textboxTwo"
-                textboxTwo.Parent = textbox
-                textboxTwo.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxTwo.Size = UDim2.new(0, 131, 0, 20)
-    
-                textboxTwoStraint.Name = "textboxTwoStraint"
-                textboxTwoStraint.Parent = textboxTwo
-                textboxTwoStraint.MinSize = Vector2.new(48, 20)
-    
-                textboxTwoGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(34, 34, 34)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(28, 28, 28))}
-                textboxTwoGradient.Rotation = 90
-                textboxTwoGradient.Name = "textboxTwoGradient"
-                textboxTwoGradient.Parent = textboxTwo
-    
-                textboxTwoCorner.CornerRadius = UDim.new(0, 2)
-                textboxTwoCorner.Name = "textboxTwoCorner"
-                textboxTwoCorner.Parent = textboxTwo
-    
-                textBoxValues.Name = "textBoxValues"
-                textBoxValues.Parent = textboxTwo
-                textBoxValues.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textBoxValues.BackgroundTransparency = 1.000
-                textBoxValues.Position = UDim2.new(0.664141417, 0, 0.0416666679, 0)
-                textBoxValues.Size = UDim2.new(0, 131, 0, 20)
-                textBoxValues.Font = Enum.Font.Code
-                textBoxValues.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
-                textBoxValues.PlaceholderText = place
-                textBoxValues.Text = ""
-                textBoxValues.TextColor3 = Color3.fromRGB(190, 190, 190)
-                textBoxValues.TextSize = 14.000
-                textBoxValues.ClearTextOnFocus = autoclear
-                textBoxValues.ClipsDescendants = true
-                textBoxValues.TextXAlignment = Enum.TextXAlignment.Right
+            local textboxFrame = Instance.new("Frame")
+            local textboxButton = Instance.new("TextButton")
+            local textboxLayout = Instance.new("UIListLayout")
+            local textboxLabel = Instance.new("TextLabel")
+            local textboxPadding = Instance.new("UIPadding")
+            local textboxFolder = Instance.new("Folder")
+            local textboxFolderLayout = Instance.new("UIListLayout")
+            local textbox = Instance.new("Frame")
+            local textboxLayout_2 = Instance.new("UIListLayout")
+            local textboxStraint = Instance.new("UISizeConstraint")
+            local textboxCorner = Instance.new("UICorner")
+            local textboxTwo = Instance.new("Frame")
+            local textboxTwoStraint = Instance.new("UISizeConstraint")
+            local textboxTwoGradient = Instance.new("UIGradient")
+            local textboxTwoCorner = Instance.new("UICorner")
+            local textBoxValues = Instance.new("TextBox")
+            local textBoxValuesStraint = Instance.new("UISizeConstraint")
+            local textBoxValuesPadding = Instance.new("UIPadding")
+            local textboxTwoLayout = Instance.new("UIListLayout")
 
-                textBoxValuesPadding.Name = "textBoxValuesPadding"
-                textBoxValuesPadding.Parent = textBoxValues
-                textBoxValuesPadding.PaddingBottom = UDim.new(0, 6)
-                textBoxValuesPadding.PaddingLeft = UDim.new(0, 6)
-                textBoxValuesPadding.PaddingRight = UDim.new(0, 4)
-                textBoxValuesPadding.PaddingTop = UDim.new(0, 6)
-    
-                textBoxValuesStraint.Name = "textBoxValuesStraint"
-                textBoxValuesStraint.Parent = textBoxValues
-                textBoxValuesStraint.MinSize = Vector2.new(48, 20)
-    
-                textboxTwoLayout.Name = "textboxTwoLayout"
-                textboxTwoLayout.Parent = textboxTwo
-                textboxTwoLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxTwoLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxTwoLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-    
-                textboxLabel.Name = "textboxLabel"
-                textboxLabel.Parent = textboxFrame
-                textboxLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxLabel.BackgroundTransparency = 1.000
-                textboxLabel.Size = UDim2.new(0, 396, 0, 24)
-                textboxLabel.Font = Enum.Font.Code
-                textboxLabel.Text = text
-                textboxLabel.TextColor3 = Color3.fromRGB(190, 190, 190)
-                textboxLabel.TextSize = 14.000
-                textboxLabel.TextWrapped = true
-                textboxLabel.TextXAlignment = Enum.TextXAlignment.Left
-                textboxLabel.RichText = true
-    
-                textboxPadding.Name = "textboxPadding"
-                textboxPadding.Parent = textboxLabel
-                textboxPadding.PaddingBottom = UDim.new(0, 6)
-                textboxPadding.PaddingLeft = UDim.new(0, 2)
-                textboxPadding.PaddingRight = UDim.new(0, 6)
-                textboxPadding.PaddingTop = UDim.new(0, 6)
-    
-                local ForcedMinSize = TextService:GetTextSize(textBoxValues.PlaceholderText, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
-                local ForcedMaxSize = TextService:GetTextSize(textboxLabel.Text, textboxLabel.TextSize, textboxLabel.Font, Vector2.new(math.huge,math.huge))
-                local NewTextboxSize = TextService:GetTextSize(textBoxValues.Text, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
+            textboxFrame.Name = "textboxFrame"
+            textboxFrame.Parent = page
+            textboxFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxFrame.BackgroundTransparency = 1.000
+            textboxFrame.ClipsDescendants = true
+            textboxFrame.Size = UDim2.new(0, 396, 0, 24)
 
-                CreateTween("TextBox", 0.07)
+            textboxButton.Name = "textboxButton"
+            textboxButton.Parent = textboxFrame
+            textboxButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxButton.BackgroundTransparency = 1.000
+            textboxButton.Size = UDim2.new(0, 396, 0, 24)
+            textboxButton.Font = Enum.Font.Code
+            textboxButton.Text = ""
+            textboxButton.TextColor3 = Color3.fromRGB(190, 190, 190)
+            textboxButton.TextSize = 14.000
+            textboxButton.TextXAlignment = Enum.TextXAlignment.Left
 
-                textboxStraint.MinSize = Vector2.new(ForcedMinSize.X + 4, 22)
-                textboxTwoStraint.MinSize = Vector2.new(ForcedMinSize.X + 2, 20)
-                textBoxValuesStraint.MinSize = Vector2.new(ForcedMinSize.X + 2, 20)
-                textboxStraint.MaxSize = Vector2.new(386 - ForcedMaxSize.X, 22)
-                textboxTwoStraint.MaxSize = Vector2.new(388 - ForcedMaxSize.X, 20)
-                textBoxValuesStraint.MaxSize = Vector2.new(388 - ForcedMaxSize.X, 20)
-                
-                function ResizeTextStraints()
-                    ForcedMinSize = TextService:GetTextSize(textBoxValues.PlaceholderText, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
-                    if place ~= "" then
-                        textboxStraint.MinSize = Vector2.new(ForcedMinSize.X + 10, 22)
-                        textboxTwoStraint.MinSize = Vector2.new(ForcedMinSize.X + 8, 20)
-                        textBoxValuesStraint.MinSize = Vector2.new(ForcedMinSize.X + 8, 20)
-                    else
-                        textboxStraint.MinSize = Vector2.new(28, 22)
-                        textboxTwoStraint.MinSize = Vector2.new(26, 20)
-                        textBoxValuesStraint.MinSize = Vector2.new(26, 20)
-                    end
-                end
-                function ResizeTextBox()
+            textboxLayout.Name = "textboxLayout"
+            textboxLayout.Parent = textboxButton
+            textboxLayout.FillDirection = Enum.FillDirection.Horizontal
+            textboxLayout.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+
+            textboxLabel.Name = "textboxLabel"
+            textboxLabel.Parent = textboxFrame
+            textboxLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxLabel.BackgroundTransparency = 1.000
+            textboxLabel.Size = UDim2.new(0, 396, 0, 24)
+            textboxLabel.Font = Enum.Font.Code
+            textboxLabel.Text = text
+            textboxLabel.TextColor3 = Color3.fromRGB(190, 190, 190)
+            textboxLabel.TextSize = 14.000
+            textboxLabel.TextWrapped = true
+            textboxLabel.TextXAlignment = Enum.TextXAlignment.Left
+            textboxLabel.RichText = true
+
+            textboxPadding.Name = "textboxPadding"
+            textboxPadding.Parent = textboxLabel
+            textboxPadding.PaddingBottom = UDim.new(0, 6)
+            textboxPadding.PaddingLeft = UDim.new(0, 2)
+            textboxPadding.PaddingRight = UDim.new(0, 6)
+            textboxPadding.PaddingTop = UDim.new(0, 6)
+
+            textboxFolder.Name = "textboxFolder"
+            textboxFolder.Parent = textboxFrame
+
+            textboxFolderLayout.Name = "textboxFolderLayout"
+            textboxFolderLayout.Parent = textboxFolder
+            textboxFolderLayout.FillDirection = Enum.FillDirection.Horizontal
+            textboxFolderLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            textboxFolderLayout.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxFolderLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+            textboxFolderLayout.Padding = UDim.new(0, 4)
+
+            textbox.Name = "textbox"
+            textbox.Parent = textboxFolder
+            textbox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+            textbox.Position = UDim2.new(0, 0, 0.169014081, 0)
+            textbox.Size = UDim2.new(0, 396, 0, 24)
+
+            textboxLayout_2.Name = "textboxLayout"
+            textboxLayout_2.Parent = textbox
+            textboxLayout_2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            textboxLayout_2.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxLayout_2.VerticalAlignment = Enum.VerticalAlignment.Center
+
+            textboxStraint.Name = "textboxStraint"
+            textboxStraint.Parent = textbox
+            textboxStraint.MaxSize = Vector2.new(396, 24)
+            textboxStraint.MinSize = Vector2.new(396, 24)
+
+            textboxCorner.CornerRadius = UDim.new(0, 2)
+            textboxCorner.Name = "textboxCorner"
+            textboxCorner.Parent = textbox
+
+            textboxTwo.Name = "textboxTwo"
+            textboxTwo.Parent = textbox
+            textboxTwo.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxTwo.Size = UDim2.new(0, 394, 0, 22)
+
+            textboxTwoStraint.Name = "textboxTwoStraint"
+            textboxTwoStraint.Parent = textboxTwo
+            textboxTwoStraint.MaxSize = Vector2.new(394, 22)
+            textboxTwoStraint.MinSize = Vector2.new(394, 22)
+
+            textboxTwoGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(34, 34, 34)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(28, 28, 28))}
+            textboxTwoGradient.Rotation = 90
+            textboxTwoGradient.Name = "textboxTwoGradient"
+            textboxTwoGradient.Parent = textboxTwo
+
+            textboxTwoCorner.CornerRadius = UDim.new(0, 2)
+            textboxTwoCorner.Name = "textboxTwoCorner"
+            textboxTwoCorner.Parent = textboxTwo
+
+            textBoxValues.Name = "textBoxValues"
+            textBoxValues.Parent = textboxTwo
+            textBoxValues.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textBoxValues.BackgroundTransparency = 1.000
+            textBoxValues.ClipsDescendants = true
+            textBoxValues.Size = UDim2.new(0, 394, 0, 22)
+            textBoxValues.Font = Enum.Font.Code
+            textBoxValues.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
+            textBoxValues.PlaceholderText = place
+            textBoxValues.Text = default
+            textBoxValues.TextColor3 = Color3.fromRGB(190, 190, 190)
+            textBoxValues.TextSize = 14.000
+            textBoxValues.TextWrapped = true
+            textBoxValues.TextXAlignment = Enum.TextXAlignment.Left
+            textBoxValues.TextYAlignment = Enum.TextYAlignment.Top
+
+            textBoxValuesStraint.Name = "textBoxValuesStraint"
+            textBoxValuesStraint.Parent = textBoxValues
+            textBoxValuesStraint.MaxSize = Vector2.new(394, 22)
+            textBoxValuesStraint.MinSize = Vector2.new(394, 22)
+
+            textBoxValuesPadding.Name = "textBoxValuesPadding"
+            textBoxValuesPadding.Parent = textBoxValues
+            textBoxValuesPadding.PaddingBottom = UDim.new(0, 6)
+            textBoxValuesPadding.PaddingLeft = UDim.new(0, 6)
+            textBoxValuesPadding.PaddingRight = UDim.new(0, 4)
+            textBoxValuesPadding.PaddingTop = UDim.new(0, 6)
+
+            textboxTwoLayout.Name = "textboxTwoLayout"
+            textboxTwoLayout.Parent = textboxTwo
+            textboxTwoLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            textboxTwoLayout.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxTwoLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+
+            local ForcedMinSize = TextService:GetTextSize(textBoxValues.PlaceholderText, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
+            local ForcedMaxSize = TextService:GetTextSize(textboxLabel.Text, textboxLabel.TextSize, textboxLabel.Font, Vector2.new(math.huge,math.huge))
+            local NewTextboxSize = TextService:GetTextSize(textBoxValues.Text, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
+
+            CreateTween("TextBox", 0.07)
+
+            function ResizeTextbox(State, Type)
+                if State == "input" then
                     NewTextboxSize = TextService:GetTextSize(textBoxValues.Text, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
-                    if NewTextboxSize.X < (396 - ForcedMaxSize.X) - 10 then
-                        TweenService:Create(textBoxValues, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 20)}):Play()
-                        TweenService:Create(textboxTwo, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 20)}):Play()
-                        TweenService:Create(textbox, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 22)}):Play()
+                    if Type ~= "apllied" then
+                        TweenService:Create(textBoxValues, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)}):Play()
+                        TweenService:Create(textboxTwo, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)}):Play()
+                        TweenService:Create(textbox, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 24)}):Play()
                     else
-                        TweenService:Create(textBoxValues, TweenTable["TextBox"], {Size = UDim2.new(0, (396 - ForcedMaxSize.X) - 12, 0, 20)}):Play()
-                        TweenService:Create(textboxTwo, TweenTable["TextBox"], {Size = UDim2.new(0, (396 - ForcedMaxSize.X) - 12, 0, 20)}):Play()
-                        TweenService:Create(textbox, TweenTable["TextBox"], {Size = UDim2.new(0, (396 - ForcedMaxSize.X) - 10, 0, 22)}):Play()
+                        textBoxValues.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)
+                        textboxTwo.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)
+                        textbox.Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 24)
                     end
-                end
-                function SetMaxSize()
-                    ForcedMaxSize = TextService:GetTextSize(textboxLabel.Text, textboxLabel.TextSize, textboxLabel.Font, Vector2.new(math.huge,math.huge))
-                    local def = 396 - ForcedMaxSize.X
-                    textboxStraint.MaxSize = Vector2.new(def - 10, 22)
-                    textboxTwoStraint.MaxSize = Vector2.new(def - 12, 20)
-                    textBoxValuesStraint.MaxSize = Vector2.new(def - 12, 20)
-                end
-
-                ResizeTextBox()
-                ResizeTextStraints()
-                SetMaxSize()
-                UpdatePageSize()
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(ResizeTextBox)
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(SetMaxSize)
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(ResizeTextStraints)
-                textBoxValues:GetPropertyChangedSignal("PlaceholderText"):Connect(ResizeTextStraints)
-                textBoxValues:GetPropertyChangedSignal("PlaceholderText"):Connect(SetMaxSize)
-                textBoxValues:GetPropertyChangedSignal("PlaceholderText"):Connect(ResizeTextBox)
-                textboxLabel:GetPropertyChangedSignal("Text"):Connect(SetMaxSize)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "numbers" then
-                        textBoxValues.Text = textBoxValues.Text:gsub("%D+", "")
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "lower" then
-                        textBoxValues.Text = textBoxValues.Text:lower()
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "upper" then
-                        textBoxValues.Text = textBoxValues.Text:upper()
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "all" or format == "" then
-                        textBoxValues.Text = textBoxValues.Text
-                    end
-                end)
-
-                textboxFrame.MouseEnter:Connect(function()
-                    TweenService:Create(textboxLabel, TweenTable["TextBox"], {TextColor3 = Color3.fromRGB(210, 210, 210)}):Play()
-                end)
-
-                textboxFrame.MouseLeave:Connect(function()
-                    TweenService:Create(textboxLabel, TweenTable["TextBox"], {TextColor3 = Color3.fromRGB(190, 190, 190)}):Play()
-                end)
-
-                textBoxValues.Focused:Connect(function()
-                    textBoxValues:GetPropertyChangedSignal("Text"):Connect(ResizeTextBox)
-                    TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(159, 115, 255)}):Play()
-                end)
-
-                textBoxValues.FocusLost:Connect(function()
-                    TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(60, 60, 60)}):Play()
-                end)
-
-                textBoxValues.FocusLost:Connect(function(enterPressed)
-                    if not autoexec then
-                        if enterPressed then
-                            callback(textBoxValues.Text)
-                        end
+                elseif State == "page" then
+                    if Type ~= "apllied" then
+                        TweenService:Create(textboxLabel, TweenTable["TextBox"], {Size = UDim2.new(0, 396, 0, 24)}):Play()
+                        TweenService:Create(textBoxValues, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)}):Play()
+                        TweenService:Create(textboxTwo, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)}):Play()
+                        TweenService:Create(textbox, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 24)}):Play()
                     else
-                        callback(textBoxValues.Text)
+                        textboxLabel.Size = UDim2.new(0, 396, 0, 24)
+                        textBoxValues.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)
+                        textboxTwo.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 22)
+                        textbox.Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 24)
                     end
-                end)
-
-                UpdatePageSize()
-
-                local TextboxFunctions = {}
-                function TextboxFunctions:Input(new)
-                    new = new or textBoxValues.Text
-                    textBoxValues = new
-                    return TextboxFunctions
                 end
-                --
-                function TextboxFunctions:Fire()
+            end
+
+            ResizeTextbox("input", "apllied")
+            UpdatePageSize()
+
+            textBoxValues.Focused:Connect(function()
+                if textBoxValues.Text == default then
+                    textBoxValues.Text = ""
+                end
+                TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(70, 70, 70)}):Play()
+            end)
+
+            textBoxValues.FocusLost:Connect(function(enterPressed)
+                if textBoxValues.Text == "" then
+                    textBoxValues.Text = default
+                end
+                TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(60, 60, 60)}):Play()
+                if enterPressed then
                     callback(textBoxValues.Text)
-                    return TextboxFunctions
                 end
-                --
-                function TextboxFunctions:SetFunction(new)
-                    new = new or callback
-                    callback = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Text(new)
-                    new = new or textboxLabel.Text
-                    textboxLabel.Text = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Hide()
-                    textboxFrame.Visible = false
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Show()
-                    textboxFrame.Visible = true
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Remove()
-                    textboxFrame:Destroy()
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Place(new)
-                    new = new or textBoxValues.PlaceholderText
-                    textBoxValues.PlaceholderText = new
-                    return TextboxFunctions
-                end
-                return TextboxFunctions
-            elseif type == "medium" then
-                local textboxFrame = Instance.new("Frame")
-                local textboxFolder = Instance.new("Folder")
-                local textboxFolderLayout = Instance.new("UIListLayout")
-                local textbox = Instance.new("Frame")
-                local textboxLayout = Instance.new("UIListLayout")
-                local textboxStraint = Instance.new("UISizeConstraint")
-                local textboxCorner = Instance.new("UICorner")
-                local textboxTwo = Instance.new("Frame")
-                local textboxTwoStraint = Instance.new("UISizeConstraint")
-                local textboxTwoGradient = Instance.new("UIGradient")
-                local textboxTwoCorner = Instance.new("UICorner")
-                local textBoxValues = Instance.new("TextBox")
-                local textBoxValuesStraint = Instance.new("UISizeConstraint")
-                local textBoxValuesPadding = Instance.new("UIPadding")
-                local textboxTwoLayout = Instance.new("UIListLayout")
-                local textboxLabel = Instance.new("TextLabel")
-                local textboxPadding = Instance.new("UIPadding")
+            end)
 
-                textboxFrame.Name = "textboxFrame"
-                textboxFrame.Parent = page
-                textboxFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxFrame.BackgroundTransparency = 1.000
-                textboxFrame.ClipsDescendants = true
-                textboxFrame.Size = UDim2.new(0, 396, 0, 46)
+            textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
+                ResizeTextbox("input")
+            end)
 
-                textboxFolder.Name = "textboxFolder"
-                textboxFolder.Parent = textboxFrame
-
-                textboxFolderLayout.Name = "textboxFolderLayout"
-                textboxFolderLayout.Parent = textboxFolder
-                textboxFolderLayout.FillDirection = Enum.FillDirection.Horizontal
-                textboxFolderLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxFolderLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxFolderLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-                textboxFolderLayout.Padding = UDim.new(0, 4)
-
-                textbox.Name = "textbox"
-                textbox.Parent = textboxFolder
-                textbox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
-                textbox.Size = UDim2.new(0, 396, 0, 22)
-
-                textboxLayout.Name = "textboxLayout"
-                textboxLayout.Parent = textbox
-                textboxLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-
-                textboxStraint.Name = "textboxStraint"
-                textboxStraint.Parent = textbox
-                textboxStraint.MaxSize = Vector2.new(396, 22)
-                textboxStraint.MinSize = Vector2.new(396, 22)
-
-                textboxCorner.CornerRadius = UDim.new(0, 2)
-                textboxCorner.Name = "textboxCorner"
-                textboxCorner.Parent = textbox
-
-                textboxTwo.Name = "textboxTwo"
-                textboxTwo.Parent = textbox
-                textboxTwo.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxTwo.Size = UDim2.new(0, 394, 0, 20)
-
-                textboxTwoStraint.Name = "textboxTwoStraint"
-                textboxTwoStraint.Parent = textboxTwo
-                textboxTwoStraint.MaxSize = Vector2.new(394, 20)
-                textboxTwoStraint.MinSize = Vector2.new(394, 20)
-
-                textboxTwoGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(34, 34, 34)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(28, 28, 28))}
-                textboxTwoGradient.Rotation = 90
-                textboxTwoGradient.Name = "textboxTwoGradient"
-                textboxTwoGradient.Parent = textboxTwo
-
-                textboxTwoCorner.CornerRadius = UDim.new(0, 2)
-                textboxTwoCorner.Name = "textboxTwoCorner"
-                textboxTwoCorner.Parent = textboxTwo
-
-                textBoxValues.Name = "textBoxValues"
-                textBoxValues.Parent = textboxTwo
-                textBoxValues.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textBoxValues.BackgroundTransparency = 1.000
-                textBoxValues.ClipsDescendants = true
-                textBoxValues.Position = UDim2.new(-0.587786257, 0, 0, 0)
-                textBoxValues.Size = UDim2.new(0, 394, 0, 20)
-                textBoxValues.Font = Enum.Font.Code
-                textBoxValues.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
-                textBoxValues.PlaceholderText = place
-                textBoxValues.Text = default
-                textBoxValues.TextColor3 = Color3.fromRGB(190, 190, 190)
-                textBoxValues.TextSize = 14.000
-                textBoxValues.TextXAlignment = Enum.TextXAlignment.Left
-
-                textBoxValuesStraint.Name = "textBoxValuesStraint"
-                textBoxValuesStraint.Parent = textBoxValues
-                textBoxValuesStraint.MaxSize = Vector2.new(394, 20)
-                textBoxValuesStraint.MinSize = Vector2.new(394, 20)
-
-                textBoxValuesPadding.Name = "textBoxValuesPadding"
-                textBoxValuesPadding.Parent = textBoxValues
-                textBoxValuesPadding.PaddingBottom = UDim.new(0, 6)
-                textBoxValuesPadding.PaddingLeft = UDim.new(0, 4)
-                textBoxValuesPadding.PaddingRight = UDim.new(0, 6)
-                textBoxValuesPadding.PaddingTop = UDim.new(0, 6)
-
-                textboxTwoLayout.Name = "textboxTwoLayout"
-                textboxTwoLayout.Parent = textboxTwo
-                textboxTwoLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxTwoLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxTwoLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-
-                textboxLabel.Name = "textboxLabel"
-                textboxLabel.Parent = textboxFrame
-                textboxLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxLabel.BackgroundTransparency = 1.000
-                textboxLabel.Size = UDim2.new(0, 396, 0, 24)
-                textboxLabel.Font = Enum.Font.Code
-                textboxLabel.Text = text
-                textboxLabel.TextColor3 = Color3.fromRGB(190, 190, 190)
-                textboxLabel.TextSize = 14.000
-                textboxLabel.TextWrapped = true
-                textboxLabel.TextXAlignment = Enum.TextXAlignment.Left
-                textboxLabel.RichText = true
-
-                textboxPadding.Name = "textboxPadding"
-                textboxPadding.Parent = textboxLabel
-                textboxPadding.PaddingBottom = UDim.new(0, 6)
-                textboxPadding.PaddingLeft = UDim.new(0, 2)
-                textboxPadding.PaddingRight = UDim.new(0, 6)
-                textboxPadding.PaddingTop = UDim.new(0, 6)
-
-                CreateTween("TextBox", 0.07)
-                UpdatePageSize()
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "numbers" then
-                        textBoxValues.Text = textBoxValues.Text:gsub("%D+", "")
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "lower" then
-                        textBoxValues.Text = textBoxValues.Text:lower()
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "upper" then
-                        textBoxValues.Text = textBoxValues.Text:upper()
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "all" or format == "" then
-                        textBoxValues.Text = textBoxValues.Text
-                    end
-                end)
-
-                textboxFrame.MouseEnter:Connect(function()
-                    TweenService:Create(textboxLabel, TweenTable["TextBox"], {TextColor3 = Color3.fromRGB(210, 210, 210)}):Play()
-                end)
-
-                textboxFrame.MouseLeave:Connect(function()
-                    TweenService:Create(textboxLabel, TweenTable["TextBox"], {TextColor3 = Color3.fromRGB(190, 190, 190)}):Play()
-                end)
-
-                textBoxValues.Focused:Connect(function()
-                    TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(159, 115, 255)}):Play()
-                end)
-
-                textBoxValues.FocusLost:Connect(function()
-                    TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(60, 60, 60)}):Play()
-                end)
-
-                textBoxValues.FocusLost:Connect(function(enterPressed)
-                    if not autoexec then
-                        if enterPressed then
-                            callback(textBoxValues.Text)
-                        end
-                    else
-                        callback(textBoxValues.Text)
-                    end
-                end)
-
-                local TextboxFunctions = {}
-                function TextboxFunctions:Input(new)
-                    new = new or textBoxValues.Text
-                    textBoxValues = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Fire()
-                    callback(textBoxValues.Text)
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:SetFunction(new)
-                    new = new or callback
-                    callback = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Text(new)
-                    new = new or textboxLabel.Text
-                    textboxLabel.Text = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Hide()
-                    textboxFrame.Visible = false
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Show()
-                    textboxFrame.Visible = true
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Remove()
-                    textboxFrame:Destroy()
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Place(new)
-                    new = new or textBoxValues.PlaceholderText
-                    textBoxValues.PlaceholderText = new
-                    return TextboxFunctions
-                end
-                return TextboxFunctions
-            elseif type == "large" then
-                local textboxFrame = Instance.new("Frame")
-                local textboxFolder = Instance.new("Folder")
-                local textboxFolderLayout = Instance.new("UIListLayout")
-                local textbox = Instance.new("Frame")
-                local textboxLayout = Instance.new("UIListLayout")
-                local textboxStraint = Instance.new("UISizeConstraint")
-                local textboxCorner = Instance.new("UICorner")
-                local textboxTwo = Instance.new("Frame")
-                local textboxTwoStraint = Instance.new("UISizeConstraint")
-                local textboxTwoGradient = Instance.new("UIGradient")
-                local textboxTwoCorner = Instance.new("UICorner")
-                local textBoxValues = Instance.new("TextBox")
-                local textBoxValuesStraint = Instance.new("UISizeConstraint")
-                local textBoxValuesPadding = Instance.new("UIPadding")
-                local textboxTwoLayout = Instance.new("UIListLayout")
-                local textboxLabel = Instance.new("TextLabel")
-                local textboxPadding = Instance.new("UIPadding")
-
-                textboxFrame.Name = "textboxFrame"
-                textboxFrame.Parent = page
-                textboxFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxFrame.BackgroundTransparency = 1.000
-                textboxFrame.ClipsDescendants = true
-                textboxFrame.Position = UDim2.new(0.00499999989, 0, 0.268786132, 0)
-                textboxFrame.Size = UDim2.new(0, 396, 0, 142)
-
-                textboxFolder.Name = "textboxFolder"
-                textboxFolder.Parent = textboxFrame
-
-                textboxFolderLayout.Name = "textboxFolderLayout"
-                textboxFolderLayout.Parent = textboxFolder
-                textboxFolderLayout.FillDirection = Enum.FillDirection.Horizontal
-                textboxFolderLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxFolderLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxFolderLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-                textboxFolderLayout.Padding = UDim.new(0, 4)
-
-                textbox.Name = "textbox"
-                textbox.Parent = textboxFolder
-                textbox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
-                textbox.Position = UDim2.new(0, 0, 0.169014081, 0)
-                textbox.Size = UDim2.new(0, 396, 0, 118)
-
-                textboxLayout.Name = "textboxLayout"
-                textboxLayout.Parent = textbox
-                textboxLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-
-                textboxStraint.Name = "textboxStraint"
-                textboxStraint.Parent = textbox
-                textboxStraint.MaxSize = Vector2.new(396, 118)
-                textboxStraint.MinSize = Vector2.new(396, 118)
-
-                textboxCorner.CornerRadius = UDim.new(0, 2)
-                textboxCorner.Name = "textboxCorner"
-                textboxCorner.Parent = textbox
-
-                textboxTwo.Name = "textboxTwo"
-                textboxTwo.Parent = textbox
-                textboxTwo.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxTwo.Size = UDim2.new(0, 394, 0, 114)
-
-                textboxTwoStraint.Name = "textboxTwoStraint"
-                textboxTwoStraint.Parent = textboxTwo
-                textboxTwoStraint.MaxSize = Vector2.new(394, 116)
-                textboxTwoStraint.MinSize = Vector2.new(394, 116)
-
-                textboxTwoGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(34, 34, 34)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(28, 28, 28))}
-                textboxTwoGradient.Rotation = 90
-                textboxTwoGradient.Name = "textboxTwoGradient"
-                textboxTwoGradient.Parent = textboxTwo
-
-                textboxTwoCorner.CornerRadius = UDim.new(0, 2)
-                textboxTwoCorner.Name = "textboxTwoCorner"
-                textboxTwoCorner.Parent = textboxTwo
-
-                textBoxValues.Name = "textBoxValues"
-                textBoxValues.Parent = textboxTwo
-                textBoxValues.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textBoxValues.BackgroundTransparency = 1.000
-                textBoxValues.ClipsDescendants = true
-                textBoxValues.Size = UDim2.new(0, 394, 0, 114)
-                textBoxValues.Font = Enum.Font.Code
-                textBoxValues.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
-                textBoxValues.PlaceholderText = place
-                textBoxValues.Text = default
-                textBoxValues.TextColor3 = Color3.fromRGB(190, 190, 190)
-                textBoxValues.TextSize = 14.000
-                textBoxValues.TextWrapped = true
-                textBoxValues.TextXAlignment = Enum.TextXAlignment.Left
-                textBoxValues.TextYAlignment = Enum.TextYAlignment.Top
-
-                textBoxValuesStraint.Name = "textBoxValuesStraint"
-                textBoxValuesStraint.Parent = textBoxValues
-                textBoxValuesStraint.MaxSize = Vector2.new(394, 116)
-                textBoxValuesStraint.MinSize = Vector2.new(394, 116)
-
-                textBoxValuesPadding.Name = "textBoxValuesPadding"
-                textBoxValuesPadding.Parent = textBoxValues
-                textBoxValuesPadding.PaddingBottom = UDim.new(0, 2)
-                textBoxValuesPadding.PaddingLeft = UDim.new(0, 2)
-                textBoxValuesPadding.PaddingRight = UDim.new(0, 2)
-                textBoxValuesPadding.PaddingTop = UDim.new(0, 2)
-
-                textboxTwoLayout.Name = "textboxTwoLayout"
-                textboxTwoLayout.Parent = textboxTwo
-                textboxTwoLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-                textboxTwoLayout.SortOrder = Enum.SortOrder.LayoutOrder
-                textboxTwoLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-
-                textboxLabel.Name = "textboxLabel"
-                textboxLabel.Parent = textboxFrame
-                textboxLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                textboxLabel.BackgroundTransparency = 1.000
-                textboxLabel.Size = UDim2.new(0, 396, 0, 24)
-                textboxLabel.Font = Enum.Font.Code
-                textboxLabel.Text = text
-                textboxLabel.TextColor3 = Color3.fromRGB(190, 190, 190)
-                textboxLabel.TextSize = 14.000
-                textboxLabel.TextWrapped = true
-                textboxLabel.TextXAlignment = Enum.TextXAlignment.Left
-                textboxLabel.RichText = true
-
-                textboxPadding.Name = "textboxPadding"
-                textboxPadding.Parent = textboxLabel
-                textboxPadding.PaddingBottom = UDim.new(0, 6)
-                textboxPadding.PaddingLeft = UDim.new(0, 2)
-                textboxPadding.PaddingRight = UDim.new(0, 6)
-                textboxPadding.PaddingTop = UDim.new(0, 6)
-
-                CreateTween("TextBox", 0.07)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "numbers" then
-                        textBoxValues.Text = textBoxValues.Text:gsub("%D+", "")
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "lower" then
-                        textBoxValues.Text = textBoxValues.Text:lower()
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "upper" then
-                        textBoxValues.Text = textBoxValues.Text:upper()
-                    end
-                end)
-
-                textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
-                    if format == "all" or format == "" then
-                        textBoxValues.Text = textBoxValues.Text
-                    end
-                end)
-
-                textboxFrame.MouseEnter:Connect(function()
-                    TweenService:Create(textboxLabel, TweenTable["TextBox"], {TextColor3 = Color3.fromRGB(210, 210, 210)}):Play()
-                end)
-
-                textboxFrame.MouseLeave:Connect(function()
-                    TweenService:Create(textboxLabel, TweenTable["TextBox"], {TextColor3 = Color3.fromRGB(190, 190, 190)}):Play()
-                end)
-
-                textBoxValues.Focused:Connect(function()
-                    TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(159, 115, 255)}):Play()
-                end)
-
-                textBoxValues.FocusLost:Connect(function()
-                    TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(60, 60, 60)}):Play()
-                end)
-
-                textBoxValues.FocusLost:Connect(function(enterPressed)
-                    if not autoexec then
-                        if enterPressed then
-                            callback(textBoxValues.Text)
-                        end
-                    else
-                        callback(textBoxValues.Text)
-                    end
-                end)
-
-                UpdatePageSize()
-
-                local TextboxFunctions = {}
-                function TextboxFunctions:Input(new)
-                    new = new or textBoxValues.Text
-                    textBoxValues = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Fire()
-                    callback(textBoxValues.Text)
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:SetFunction(new)
-                    new = new or callback
-                    callback = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Text(new)
-                    new = new or textboxLabel.Text
-                    textboxLabel.Text = new
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Hide()
-                    textboxFrame.Visible = false
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Show()
-                    textboxFrame.Visible = true
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Remove()
-                    textboxFrame:Destroy()
-                    return TextboxFunctions
-                end
-                --
-                function TextboxFunctions:Place(new)
-                    new = new or textBoxValues.PlaceholderText
-                    textBoxValues.PlaceholderText = new
-                    return TextboxFunctions
-                end
+            local TextboxFunctions = {}
+            function TextboxFunctions:Text(new)
+                new = new or text
+                textboxLabel.Text = new
                 return TextboxFunctions
             end
+            function TextboxFunctions:Default(new)
+                new = new or default
+                textBoxValues.Text = new
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Placeholder(new)
+                new = new or place
+                textBoxValues.PlaceholderText = new
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Hide()
+                textboxFrame.Visible = false
+                UpdatePageSize()
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Show()
+                textboxFrame.Visible = true
+                UpdatePageSize()
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Remove()
+                textboxFrame:Destroy()
+                UpdatePageSize()
+                return TextboxFunctions
+            end
+            function TextboxFunctions:SetFunction(new)
+                new = new or function() end
+                callback = new
+                return TextboxFunctions
+            end
+            UpdatePageSize()
+            return TextboxFunctions
         end
-        --
-        function Components:NewSelector(text, default, list, callback)
-            text = text or "selector"
-            default = default or ". . ."
+
+        function Components:NewTextboxMulti(text, place, default, callback)
+            text = text or "textbox"
+            place = place or "input"
+            default = default or ""
+            callback = callback or function() end
+
+            local textboxFrame = Instance.new("Frame")
+            local textboxButton = Instance.new("TextButton")
+            local textboxLayout = Instance.new("UIListLayout")
+            local textboxLabel = Instance.new("TextLabel")
+            local textboxPadding = Instance.new("UIPadding")
+            local textboxFolder = Instance.new("Folder")
+            local textboxFolderLayout = Instance.new("UIListLayout")
+            local textbox = Instance.new("Frame")
+            local textboxLayout_2 = Instance.new("UIListLayout")
+            local textboxStraint = Instance.new("UISizeConstraint")
+            local textboxCorner = Instance.new("UICorner")
+            local textboxTwo = Instance.new("Frame")
+            local textboxTwoStraint = Instance.new("UISizeConstraint")
+            local textboxTwoGradient = Instance.new("UIGradient")
+            local textboxTwoCorner = Instance.new("UICorner")
+            local textBoxValues = Instance.new("TextBox")
+            local textBoxValuesStraint = Instance.new("UISizeConstraint")
+            local textBoxValuesPadding = Instance.new("UIPadding")
+            local textboxTwoLayout = Instance.new("UIListLayout")
+
+            textboxFrame.Name = "textboxFrame"
+            textboxFrame.Parent = page
+            textboxFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxFrame.BackgroundTransparency = 1.000
+            textboxFrame.ClipsDescendants = true
+            textboxFrame.Size = UDim2.new(0, 396, 0, 24)
+
+            textboxButton.Name = "textboxButton"
+            textboxButton.Parent = textboxFrame
+            textboxButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxButton.BackgroundTransparency = 1.000
+            textboxButton.Size = UDim2.new(0, 396, 0, 24)
+            textboxButton.Font = Enum.Font.Code
+            textboxButton.Text = ""
+            textboxButton.TextColor3 = Color3.fromRGB(190, 190, 190)
+            textboxButton.TextSize = 14.000
+            textboxButton.TextXAlignment = Enum.TextXAlignment.Left
+
+            textboxLayout.Name = "textboxLayout"
+            textboxLayout.Parent = textboxButton
+            textboxLayout.FillDirection = Enum.FillDirection.Horizontal
+            textboxLayout.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+
+            textboxFolder.Name = "textboxFolder"
+            textboxFolder.Parent = textboxFrame
+
+            textboxFolderLayout.Name = "textboxFolderLayout"
+            textboxFolderLayout.Parent = textboxFolder
+            textboxFolderLayout.FillDirection = Enum.FillDirection.Horizontal
+            textboxFolderLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            textboxFolderLayout.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxFolderLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+            textboxFolderLayout.Padding = UDim.new(0, 4)
+
+            textbox.Name = "textbox"
+            textbox.Parent = textboxFolder
+            textbox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+            textbox.Position = UDim2.new(0, 0, 0.169014081, 0)
+            textbox.Size = UDim2.new(0, 396, 0, 118)
+
+            textboxLayout_2.Name = "textboxLayout"
+            textboxLayout_2.Parent = textbox
+            textboxLayout_2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            textboxLayout_2.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxLayout_2.VerticalAlignment = Enum.VerticalAlignment.Center
+
+            textboxStraint.Name = "textboxStraint"
+            textboxStraint.Parent = textbox
+            textboxStraint.MaxSize = Vector2.new(396, 118)
+            textboxStraint.MinSize = Vector2.new(396, 118)
+
+            textboxCorner.CornerRadius = UDim.new(0, 2)
+            textboxCorner.Name = "textboxCorner"
+            textboxCorner.Parent = textbox
+
+            textboxTwo.Name = "textboxTwo"
+            textboxTwo.Parent = textbox
+            textboxTwo.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxTwo.Size = UDim2.new(0, 394, 0, 114)
+
+            textboxTwoStraint.Name = "textboxTwoStraint"
+            textboxTwoStraint.Parent = textboxTwo
+            textboxTwoStraint.MaxSize = Vector2.new(394, 116)
+            textboxTwoStraint.MinSize = Vector2.new(394, 116)
+
+            textboxTwoGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(34, 34, 34)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(28, 28, 28))}
+            textboxTwoGradient.Rotation = 90
+            textboxTwoGradient.Name = "textboxTwoGradient"
+            textboxTwoGradient.Parent = textboxTwo
+
+            textboxTwoCorner.CornerRadius = UDim.new(0, 2)
+            textboxTwoCorner.Name = "textboxTwoCorner"
+            textboxTwoCorner.Parent = textboxTwo
+
+            textBoxValues.Name = "textBoxValues"
+            textBoxValues.Parent = textboxTwo
+            textBoxValues.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textBoxValues.BackgroundTransparency = 1.000
+            textBoxValues.ClipsDescendants = true
+            textBoxValues.Size = UDim2.new(0, 394, 0, 114)
+            textBoxValues.Font = Enum.Font.Code
+            textBoxValues.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
+            textBoxValues.PlaceholderText = place
+            textBoxValues.Text = default
+            textBoxValues.TextColor3 = Color3.fromRGB(190, 190, 190)
+            textBoxValues.TextSize = 14.000
+            textBoxValues.TextWrapped = true
+            textBoxValues.TextXAlignment = Enum.TextXAlignment.Left
+            textBoxValues.TextYAlignment = Enum.TextYAlignment.Top
+
+            textBoxValuesStraint.Name = "textBoxValuesStraint"
+            textBoxValuesStraint.Parent = textBoxValues
+            textBoxValuesStraint.MaxSize = Vector2.new(394, 116)
+            textBoxValuesStraint.MinSize = Vector2.new(394, 116)
+
+            textBoxValuesPadding.Name = "textBoxValuesPadding"
+            textBoxValuesPadding.Parent = textBoxValues
+            textBoxValuesPadding.PaddingBottom = UDim.new(0, 2)
+            textBoxValuesPadding.PaddingLeft = UDim.new(0, 2)
+            textBoxValuesPadding.PaddingRight = UDim.new(0, 2)
+            textBoxValuesPadding.PaddingTop = UDim.new(0, 2)
+
+            textboxTwoLayout.Name = "textboxTwoLayout"
+            textboxTwoLayout.Parent = textboxTwo
+            textboxTwoLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            textboxTwoLayout.SortOrder = Enum.SortOrder.LayoutOrder
+            textboxTwoLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+
+            textboxLabel.Name = "textboxLabel"
+            textboxLabel.Parent = textboxFrame
+            textboxLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            textboxLabel.BackgroundTransparency = 1.000
+            textboxLabel.Size = UDim2.new(0, 396, 0, 24)
+            textboxLabel.Font = Enum.Font.Code
+            textboxLabel.Text = text
+            textboxLabel.TextColor3 = Color3.fromRGB(190, 190, 190)
+            textboxLabel.TextSize = 14.000
+            textboxLabel.TextWrapped = true
+            textboxLabel.TextXAlignment = Enum.TextXAlignment.Left
+            textboxLabel.RichText = true
+
+            textboxPadding.Name = "textboxPadding"
+            textboxPadding.Parent = textboxLabel
+            textboxPadding.PaddingBottom = UDim.new(0, 6)
+            textboxPadding.PaddingLeft = UDim.new(0, 2)
+            textboxPadding.PaddingRight = UDim.new(0, 6)
+            textboxPadding.PaddingTop = UDim.new(0, 6)
+
+            local ForcedMinSize = TextService:GetTextSize(textBoxValues.PlaceholderText, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
+            local ForcedMaxSize = TextService:GetTextSize(textboxLabel.Text, textboxLabel.TextSize, textboxLabel.Font, Vector2.new(math.huge,math.huge))
+            local NewTextboxSize = TextService:GetTextSize(textBoxValues.Text, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
+
+            CreateTween("TextBox", 0.07)
+
+            function ResizeTextbox(State, Type)
+                if State == "input" then
+                    NewTextboxSize = TextService:GetTextSize(textBoxValues.Text, textBoxValues.TextSize, textBoxValues.Font, Vector2.new(math.huge,math.huge))
+                    if Type ~= "apllied" then
+                        TweenService:Create(textBoxValues, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)}):Play()
+                        TweenService:Create(textboxTwo, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)}):Play()
+                        TweenService:Create(textbox, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 118)}):Play()
+                    else
+                        textBoxValues.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)
+                        textboxTwo.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)
+                        textbox.Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 118)
+                    end
+                elseif State == "page" then
+                    if Type ~= "apllied" then
+                        TweenService:Create(textboxLabel, TweenTable["TextBox"], {Size = UDim2.new(0, 396, 0, 24)}):Play()
+                        TweenService:Create(textBoxValues, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)}):Play()
+                        TweenService:Create(textboxTwo, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)}):Play()
+                        TweenService:Create(textbox, TweenTable["TextBox"], {Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 118)}):Play()
+                    else
+                        textboxLabel.Size = UDim2.new(0, 396, 0, 24)
+                        textBoxValues.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)
+                        textboxTwo.Size = UDim2.new(0, NewTextboxSize.X + 8, 0, 114)
+                        textbox.Size = UDim2.new(0, NewTextboxSize.X + 10, 0, 118)
+                    end
+                end
+            end
+
+            ResizeTextbox("input", "apllied")
+            UpdatePageSize()
+
+            textBoxValues.Focused:Connect(function()
+                if textBoxValues.Text == default then
+                    textBoxValues.Text = ""
+                end
+                TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(70, 70, 70)}):Play()
+            end)
+
+            textBoxValues.FocusLost:Connect(function(enterPressed)
+                if textBoxValues.Text == "" then
+                    textBoxValues.Text = default
+                end
+                TweenService:Create(textbox, TweenTable["TextBox"], {BackgroundColor3 = Color3.fromRGB(60, 60, 60)}):Play()
+                if enterPressed then
+                    callback(textBoxValues.Text)
+                end
+            end)
+
+            textBoxValues:GetPropertyChangedSignal("Text"):Connect(function()
+                ResizeTextbox("input")
+            end)
+
+            local TextboxFunctions = {}
+            function TextboxFunctions:Text(new)
+                new = new or text
+                textboxLabel.Text = new
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Default(new)
+                new = new or default
+                textBoxValues.Text = new
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Placeholder(new)
+                new = new or place
+                textBoxValues.PlaceholderText = new
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Hide()
+                textboxFrame.Visible = false
+                UpdatePageSize()
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Show()
+                textboxFrame.Visible = true
+                UpdatePageSize()
+                return TextboxFunctions
+            end
+            function TextboxFunctions:Remove()
+                textboxFrame:Destroy()
+                UpdatePageSize()
+                return TextboxFunctions
+            end
+            function TextboxFunctions:SetFunction(new)
+                new = new or function() end
+                callback = new
+                return TextboxFunctions
+            end
+            UpdatePageSize()
+            return TextboxFunctions
+        end
+
+        function Components:NewDropdown(text, list, default, callback)
+            text = text or "dropdown"
             list = list or {}
+            default = default or ""
             callback = callback or function() end
 
             local selectorFrame = Instance.new("Frame")
@@ -3020,188 +2718,98 @@ function library:Init(key)
             selectorTwoLayout_2.HorizontalAlignment = Enum.HorizontalAlignment.Center
             selectorTwoLayout_2.SortOrder = Enum.SortOrder.LayoutOrder
 
-            CreateTween("selector", 0.08)
+            local opened = false
 
-            selectorContainer.ChildAdded:Connect(UpdatePageSize)
-            selectorContainer.ChildAdded:Connect(UpdatePageSize)
-
-            UpdatePageSize()
-
-            local Amount = #list
-            local Val = (Amount * 20)
-            function checkSizes()
-                Amount = #list
-                Val = (Amount * 20) + 20
-            end
-            for i,v in next, list do
-                local optionButton = Instance.new("TextButton")
-
-                optionButton.Name = "optionButton"
-                optionButton.Parent = selectorContainer
-                optionButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                optionButton.BackgroundTransparency = 1.000
-                optionButton.Size = UDim2.new(0, 394, 0, 20)
-                optionButton.AutoButtonColor = false
-                optionButton.Font = Enum.Font.Code
-                optionButton.Text = v
-                optionButton.TextColor3 = Color3.fromRGB(160, 160, 160)
-                optionButton.TextSize = 14.000
-                if optionButton.Text == default then
-                    optionButton.TextColor3 = Color3.fromRGB(159, 115, 255)
-                    callback(selectorText.Text)
-                end
-
-                optionButton.MouseButton1Click:Connect(function()
-                    for z,x in next, selectorContainer:GetChildren() do
-                        if x:IsA("TextButton") then
-                            TweenService:Create(x, TweenTable["selector"], {TextColor3 = Color3.fromRGB(160, 160, 160)}):Play()
-                        end
-                    end
-                    TweenService:Create(optionButton, TweenTable["selector"], {TextColor3 = Color3.fromRGB(159, 115, 255)}):Play()
-                    selectorText.Text = optionButton.Text
-                    callback(optionButton.Text)
-                end)
-
-                selectorContainer.Size = UDim2.new(0, 394, 0, Val)
-                selectorTwo.Size = UDim2.new(0, 394, 0, Val)
-                selector.Size = UDim2.new(0, 396, 0, Val + 2)
-                selectorFrame.Size = UDim2.new(0, 396, 0, Val + 26)
-
-                UpdatePageSize()
-                checkSizes()
-            end
-
-            UpdatePageSize()
-            local SelectorFunctions = {}
-            local AddAmount = 0
-            function SelectorFunctions:AddOption(new, callback_f)
-                new = new or "option"
-                list[new] = new
-
-                local optionButton = Instance.new("TextButton")
-
-                AddAmount = AddAmount + 20
-
-                optionButton.Name = "optionButton"
-                optionButton.Parent = selectorContainer
-                optionButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                optionButton.BackgroundTransparency = 1.000
-                optionButton.Size = UDim2.new(0, 394, 0, 20)
-                optionButton.AutoButtonColor = false
-                optionButton.Font = Enum.Font.Code
-                optionButton.Text = new
-                optionButton.TextColor3 = Color3.fromRGB(140, 140, 140)
-                optionButton.TextSize = 14.000
-                if optionButton.Text == default then
-                    optionButton.TextColor3 = Color3.fromRGB(159, 115, 255)
-                    callback(selectorText.Text)
-                end
-
-                optionButton.MouseButton1Click:Connect(function()
-                    for z,x in next, selectorContainer:GetChildren() do
-                        if x:IsA("TextButton") then
-                            TweenService:Create(x, TweenTable["selector"], {TextColor3 = Color3.fromRGB(140, 140, 140)}):Play()
-                        end
-                    end
-                    TweenService:Create(optionButton, TweenTable["selector"], {TextColor3 = Color3.fromRGB(159, 115, 255)}):Play()
-                    selectorText.Text = optionButton.Text
-                    callback(optionButton.Text)
-                end)
-
-                checkSizes()
-                selectorContainer.Size = UDim2.new(0, 394, 0, Val + AddAmount)
-                selectorTwo.Size = UDim2.new(0, 394, 0, Val + AddAmount)
-                selector.Size = UDim2.new(0, 396, 0, (Val + AddAmount) + 2)
-                selectorFrame.Size = UDim2.new(0, 396, 0, (Val + AddAmount) + 26)
-
-                UpdatePageSize()
-                checkSizes()
-                return SelectorFunctions
-            end
-            --
-            local RemoveAmount = 0
-            function SelectorFunctions:RemoveOption(option)
-                list[option] = nil
-
-                RemoveAmount = RemoveAmount + 20
-                AddAmount = AddAmount - 20
-
-                for i,v in pairs(selectorContainer:GetDescendants()) do
-                    if v:IsA("TextButton") then
-                        if v.Text == option then
-                            v:Destroy()
-                            selectorContainer.Size = UDim2.new(0, 394, 0, Val - RemoveAmount)
-                            selectorTwo.Size = UDim2.new(0, 394, 0, Val - RemoveAmount)
-                            selector.Size = UDim2.new(0, 396, 0, (Val - RemoveAmount) + 2)
-                            selectorFrame.Size = UDim2.new(0, 396, 0, (Val + 6) - 20)
-                        end
+            local function refreshDropdown()
+                for _, child in ipairs(selectorContainer:GetChildren()) do
+                    if child:IsA("TextButton") then
+                        child:Destroy()
                     end
                 end
 
-                if selectorText.Text == option then
-                    selectorText.Text = ". . ."
-                end
+                for _, item in ipairs(list) do
+                    local option = Instance.new("TextButton")
+                    option.Name = "option"
+                    option.Parent = selectorContainer
+                    option.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                    option.BackgroundTransparency = 1.000
+                    option.Size = UDim2.new(0, 394, 0, 20)
+                    option.Font = Enum.Font.Code
+                    option.Text = item
+                    option.TextColor3 = Color3.fromRGB(160, 160, 160)
+                    option.TextSize = 14.000
+                    option.TextXAlignment = Enum.TextXAlignment.Left
 
-                UpdatePageSize()
-                checkSizes()
-                return SelectorFunctions
+                    option.MouseButton1Click:Connect(function()
+                        selectorText.Text = item
+                        callback(item)
+                        opened = false
+                        selectorFrame.Size = UDim2.new(0, 396, 0, 46)
+                    end)
+                end
             end
-            --
-            function SelectorFunctions:SetFunction(new)
-                new = new or callback
-                callback = new
-                return SelectorFunctions
-            end
-            --
-            function SelectorFunctions:Text(new)
-                new = new or selectorLabel.Text
+
+            refreshDropdown()
+
+            selector.MouseButton1Click:Connect(function()
+                opened = not opened
+                selectorFrame.Size = opened and UDim2.new(0, 396, 0, 46 + (#list * 20)) or UDim2.new(0, 396, 0, 46)
+            end)
+
+            local DropdownFunctions = {}
+            function DropdownFunctions:Text(new)
+                new = new or text
                 selectorLabel.Text = new
-                return SelectorFunctions
+                return DropdownFunctions
             end
-            --
-            function SelectorFunctions:Hide()
+            function DropdownFunctions:Default(new)
+                new = new or default
+                selectorText.Text = new
+                return DropdownFunctions
+            end
+            function DropdownFunctions:List(new)
+                new = new or list
+                list = new
+                refreshDropdown()
+                return DropdownFunctions
+            end
+            function DropdownFunctions:Hide()
                 selectorFrame.Visible = false
-                return SelectorFunctions
+                UpdatePageSize()
+                return DropdownFunctions
             end
-            --
-            function SelectorFunctions:Show()
+            function DropdownFunctions:Show()
                 selectorFrame.Visible = true
-                return SelectorFunctions
+                UpdatePageSize()
+                return DropdownFunctions
             end
-            --
-            function SelectorFunctions:Remove()
+            function DropdownFunctions:Remove()
                 selectorFrame:Destroy()
-                return SelectorFunctions
+                UpdatePageSize()
+                return DropdownFunctions
             end
-            return SelectorFunctions
+            function DropdownFunctions:SetFunction(new)
+                new = new or function() end
+                callback = new
+                return DropdownFunctions
+            end
+            UpdatePageSize()
+            return DropdownFunctions
         end
-        --
-        function Components:NewSlider(text, suffix, compare, compareSign, values, callback)
+
+        function Components:NewSlider(text, values, callback)
             text = text or "slider"
-            suffix = suffix or ""
-            compare = compare or false
-            compareSign = compareSign or "/"
-            values = values or {
-                min = values.min or 0,
-                max = values.max or 100,
-                default = values.default or 0
-            }
+            values = values or {min = 0, max = 100, default = 50}
             callback = callback or function() end
 
-            values.max = values.max + 1
-
             local sliderFrame = Instance.new("Frame")
-            local sliderFolder = Instance.new("Folder")
-            local textboxFolderLayout = Instance.new("UIListLayout")
             local sliderButton = Instance.new("TextButton")
-            local sliderButtonCorner = Instance.new("UICorner")
+            local sliderLayout = Instance.new("UIListLayout")
             local sliderBackground = Instance.new("Frame")
-            local sliderButtonCorner_2 = Instance.new("UICorner")
+            local sliderBackgroundCorner = Instance.new("UICorner")
             local sliderBackgroundGradient = Instance.new("UIGradient")
-            local sliderBackgroundLayout = Instance.new("UIListLayout")
+            local sliderBar = Instance.new("Frame")
             local sliderIndicator = Instance.new("Frame")
-            local sliderIndicatorStraint = Instance.new("UISizeConstraint")
-            local sliderIndicatorGradient = Instance.new("UIGradient")
             local sliderIndicatorCorner = Instance.new("UICorner")
             local sliderBackgroundPadding = Instance.new("UIPadding")
             local sliderButtonLayout = Instance.new("UIListLayout")
@@ -3214,70 +2822,51 @@ function library:Init(key)
             sliderFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
             sliderFrame.BackgroundTransparency = 1.000
             sliderFrame.ClipsDescendants = true
-            sliderFrame.Position = UDim2.new(0.00499999989, 0, 0.667630076, 0)
-            sliderFrame.Size = UDim2.new(0, 396, 0, 40)
-
-            sliderFolder.Name = "sliderFolder"
-            sliderFolder.Parent = sliderFrame
-
-            textboxFolderLayout.Name = "textboxFolderLayout"
-            textboxFolderLayout.Parent = sliderFolder
-            textboxFolderLayout.FillDirection = Enum.FillDirection.Horizontal
-            textboxFolderLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-            textboxFolderLayout.SortOrder = Enum.SortOrder.LayoutOrder
-            textboxFolderLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-            textboxFolderLayout.Padding = UDim.new(0, 4)
+            sliderFrame.Size = UDim2.new(0, 396, 0, 32)
 
             sliderButton.Name = "sliderButton"
-            sliderButton.Parent = sliderFolder
-            sliderButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
-            sliderButton.Position = UDim2.new(0.348484844, 0, 0.600000024, 0)
-            sliderButton.Size = UDim2.new(0, 396, 0, 16)
-            sliderButton.AutoButtonColor = false
-            sliderButton.Font = Enum.Font.SourceSans
+            sliderButton.Parent = sliderFrame
+            sliderButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            sliderButton.BackgroundTransparency = 1.000
+            sliderButton.Size = UDim2.new(0, 396, 0, 14)
+            sliderButton.Font = Enum.Font.Code
             sliderButton.Text = ""
-            sliderButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+            sliderButton.TextColor3 = Color3.fromRGB(190, 190, 190)
             sliderButton.TextSize = 14.000
+            sliderButton.TextXAlignment = Enum.TextXAlignment.Left
 
-            sliderButtonCorner.CornerRadius = UDim.new(0, 2)
-            sliderButtonCorner.Name = "sliderButtonCorner"
-            sliderButtonCorner.Parent = sliderButton
+            sliderLayout.Name = "sliderLayout"
+            sliderLayout.Parent = sliderButton
+            sliderLayout.FillDirection = Enum.FillDirection.Horizontal
+            sliderLayout.SortOrder = Enum.SortOrder.LayoutOrder
+            sliderLayout.VerticalAlignment = Enum.VerticalAlignment.Center
 
             sliderBackground.Name = "sliderBackground"
             sliderBackground.Parent = sliderButton
-            sliderBackground.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-            sliderBackground.Size = UDim2.new(0, 394, 0, 14)
+            sliderBackground.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
             sliderBackground.ClipsDescendants = true
+            sliderBackground.Size = UDim2.new(0, 396, 0, 14)
 
-            sliderButtonCorner_2.CornerRadius = UDim.new(0, 2)
-            sliderButtonCorner_2.Name = "sliderButtonCorner"
-            sliderButtonCorner_2.Parent = sliderBackground
+            sliderBackgroundCorner.CornerRadius = UDim.new(0, 2)
+            sliderBackgroundCorner.Name = "sliderBackgroundCorner"
+            sliderBackgroundCorner.Parent = sliderBackground
 
             sliderBackgroundGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(34, 34, 34)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(28, 28, 28))}
             sliderBackgroundGradient.Rotation = 90
             sliderBackgroundGradient.Name = "sliderBackgroundGradient"
             sliderBackgroundGradient.Parent = sliderBackground
 
-            sliderBackgroundLayout.Name = "sliderBackgroundLayout"
-            sliderBackgroundLayout.Parent = sliderBackground
-            sliderBackgroundLayout.SortOrder = Enum.SortOrder.LayoutOrder
-            sliderBackgroundLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+            sliderBar.Name = "sliderBar"
+            sliderBar.Parent = sliderBackground
+            sliderBar.BackgroundColor3 = Color3.fromRGB(159, 115, 255)
+            sliderBar.BorderSizePixel = 0
+            sliderBar.Size = UDim2.new(0, 0, 0, 10)
 
             sliderIndicator.Name = "sliderIndicator"
-            sliderIndicator.Parent = sliderBackground
+            sliderIndicator.Parent = sliderBar
             sliderIndicator.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
             sliderIndicator.BorderSizePixel = 0
-            sliderIndicator.Position = UDim2.new(0, 0, -0.100000001, 0)
-            sliderIndicator.Size = UDim2.new(0, 0, 0, 12)
-
-            sliderIndicatorStraint.Name = "sliderIndicatorStraint"
-            sliderIndicatorStraint.Parent = sliderIndicator
-            sliderIndicatorStraint.MaxSize = Vector2.new(392, 12)
-
-            sliderIndicatorGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(159, 115, 255)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(128, 94, 208))}
-            sliderIndicatorGradient.Rotation = 90
-            sliderIndicatorGradient.Name = "sliderIndicatorGradient"
-            sliderIndicatorGradient.Parent = sliderIndicator
+            sliderIndicator.Size = UDim2.new(0, 4, 0, 10)
 
             sliderIndicatorCorner.CornerRadius = UDim.new(0, 2)
             sliderIndicatorCorner.Name = "sliderIndicatorCorner"
@@ -3328,131 +2917,65 @@ function library:Init(key)
             sliderValue.TextSize = 14.000
             sliderValue.TextXAlignment = Enum.TextXAlignment.Right
 
-
-            local calc1 = values.max - values.min
-            local calc2 = values.default - values.min
-            local calc3 = calc2 / calc1
-            local calc4 = calc3 * sliderBackground.AbsoluteSize.X
-            local Calculation = calc4
-            sliderIndicator.Size = UDim2.new(0, Calculation, 0, 12)
-            sliderValue.Text = values.default
-
-            CreateTween("slider_drag", 0.008)
-
-            local ValueNum = values.default
-            local slideText = compare and ValueNum .. compareSign .. tostring(values.max - 1) .. suffix or ValueNum .. suffix
-            sliderValue.Text = slideText
-            local function UpdateSlider()
-                TweenService:Create(sliderIndicator, TweenTable["slider_drag"], {Size = UDim2.new(0, math.clamp(Mouse.X - sliderIndicator.AbsolutePosition.X, 0, sliderBackground.AbsoluteSize.X), 0, 12)}):Play()
-
-                ValueNum = math.floor((((tonumber(values.max) - tonumber(values.min)) / sliderBackground.AbsoluteSize.X) * sliderIndicator.AbsoluteSize.X) + tonumber(values.min)) or 0.00
-
-                local slideText = compare and ValueNum .. compareSign .. tostring(values.max - 1) .. suffix or ValueNum .. suffix
-
-                sliderValue.Text = slideText
-
-                pcall(function()
-                    callback(ValueNum)
-                end)
-
-                sliderValue.Text = slideText
-
-                moveconnection = Mouse.Move:Connect(function()
-                    ValueNum = math.floor((((tonumber(values.max) - tonumber(values.min)) / sliderBackground.AbsoluteSize.X) * sliderIndicator.AbsoluteSize.X) + tonumber(values.min))
-                    
-                    slideText = compare and ValueNum .. compareSign .. tostring(values.max - 1) .. suffix or ValueNum .. suffix
-                    sliderValue.Text = slideText
-
-                    pcall(function()
-                        callback(ValueNum)
-                    end)
-
-                    TweenService:Create(sliderIndicator, TweenTable["slider_drag"], {Size = UDim2.new(0, math.clamp(Mouse.X - sliderIndicator.AbsolutePosition.X, 0, sliderBackground.AbsoluteSize.X), 0, 12)}):Play()
-                    if not UserInputService.WindowFocused then
-                        moveconnection:Disconnect()
-                    end
-                end)
-
-                releaseconnection = UserInputService.InputEnded:Connect(function(Mouse_2)
-                    if Mouse_2.UserInputType == Enum.UserInputType.MouseButton1 then
-                        ValueNum = math.floor((((tonumber(values.max) - tonumber(values.min)) / sliderBackground.AbsoluteSize.X) * sliderIndicator.AbsoluteSize.X) + tonumber(values.min))
-                        
-                        slideText = compare and ValueNum .. compareSign .. tostring(values.max - 1) .. suffix or ValueNum .. suffix
-                        sliderValue.Text = slideText
-
-                        pcall(function()
-                            callback(ValueNum)
-                        end)
-
-                        TweenService:Create(sliderIndicator, TweenTable["slider_drag"], {Size = UDim2.new(0, math.clamp(Mouse.X - sliderIndicator.AbsolutePosition.X, 0, sliderBackground.AbsoluteSize.X), 0, 12)}):Play()
-                        moveconnection:Disconnect()
-                        releaseconnection:Disconnect()
-                    end
-                end)
+            local function updateSlider(input)
+                local pos = math.clamp((input.Position.X - sliderBackground.AbsolutePosition.X) / sliderBackground.AbsoluteSize.X, 0, 1)
+                local value = math.floor(values.min + (values.max - values.min) * pos)
+                sliderBar.Size = UDim2.new(pos, 0, 0, 10)
+                sliderIndicator.Position = UDim2.new(1, -4, 0, 0)
+                sliderValue.Text = tostring(value)
+                callback(value)
             end
 
-            sliderButton.MouseButton1Down:Connect(function()
-                UpdateSlider()
+            sliderBackground.InputBegan:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseButton1 then
+                    updateSlider(input)
+                    UserInputService.InputChanged:Connect(function(moveInput)
+                        if moveInput.UserInputType == Enum.UserInputType.MouseMovement then
+                            updateSlider(moveInput)
+                        end
+                    end)
+                end
             end)
 
-            UpdatePageSize()
+            sliderBar.Size = UDim2.new((values.default - values.min) / (values.max - values.min), 0, 0, 10)
+            sliderValue.Text = tostring(values.default)
 
             local SliderFunctions = {}
-            function SliderFunctions:Value(new)
-                local ncalc1 = new - values.min
-                local ncalc2 = ncalc1 / calc1
-                local ncalc3 = ncalc2 * sliderBackground.AbsoluteSize.X
-                local nCalculation = ncalc3
-                sliderIndicator.Size = UDim2.new(0, nCalculation, 0, 12)
-                slideText = compare and new .. compareSign .. tostring(values.max - 1) .. suffix or new .. suffix
-                sliderValue.Text = slideText
-                return SliderFunctions
-            end
-            --
-            function SliderFunctions:Max(new)
-                new = new or values.max
-                values.max = new + 1
-                slideText = compare and ValueNum .. compareSign .. tostring(values.max - 1) .. suffix or ValueNum .. suffix
-                return SliderFunctions
-            end
-            --
-            function SliderFunctions:Min(new)
-                new = new or values.min
-                values.min = new
-                slideText = compare and new .. compareSign .. tostring(values.max - 1) .. suffix or ValueNum .. suffix
-                TweenService:Create(sliderIndicator, TweenTable["slider_drag"], {Size = UDim2.new(0, math.clamp(Mouse.X - sliderIndicator.AbsolutePosition.X, 0, sliderBackground.AbsoluteSize.X), 0, 12)}):Play()
-                return SliderFunctions
-            end
-            --
-            function SliderFunctions:SetFunction(new)
-                new = new or callback
-                callback = new
-                return SliderFunctions
-            end
-            --
             function SliderFunctions:Text(new)
-                new = new or sliderLabel.Text
+                new = new or text
                 sliderLabel.Text = new
                 return SliderFunctions
             end
-            --
+            function SliderFunctions:Default(new)
+                new = new or values.default
+                sliderBar.Size = UDim2.new((new - values.min) / (values.max - values.min), 0, 0, 10)
+                sliderValue.Text = tostring(new)
+                return SliderFunctions
+            end
             function SliderFunctions:Hide()
                 sliderFrame.Visible = false
+                UpdatePageSize()
                 return SliderFunctions
             end
-            --
             function SliderFunctions:Show()
                 sliderFrame.Visible = true
+                UpdatePageSize()
                 return SliderFunctions
             end
-            --
             function SliderFunctions:Remove()
                 sliderFrame:Destroy()
+                UpdatePageSize()
                 return SliderFunctions
             end
+            function SliderFunctions:SetFunction(new)
+                new = new or function() end
+                callback = new
+                return SliderFunctions
+            end
+            UpdatePageSize()
             return SliderFunctions
         end
-        --
+
         function Components:NewSeperator()
             local sectionFrame = Instance.new("Frame")
             local sectionLayout = Instance.new("UIListLayout")
@@ -3487,19 +3010,17 @@ function library:Init(key)
                 sectionFrame.Visible = false
                 return SeperatorFunctions
             end
-            --
             function SeperatorFunctions:Show()
                 sectionFrame.Visible = true
                 return SeperatorFunctions
             end
-            --
             function SeperatorFunctions:Remove()
                 sectionFrame:Destroy()
                 return SeperatorFunctions
             end
             return SeperatorFunctions
         end
-        --
+
         function Components:Open()
             TabLibrary.CurrentTab = title
             for i,v in pairs(container:GetChildren()) do 
@@ -3518,27 +3039,23 @@ function library:Init(key)
 
             return Components
         end
-        --
         function Components:Remove()
             tabButton:Destroy()
             page:Destroy()
 
             return Components
         end
-        --
         function Components:Hide()
             tabButton.Visible = false
             page.Visible = false
 
             return Components
         end
-        --
         function Components:Show()
             tabButton.Visible = true
 
             return Components
         end
-        --
         function Components:Text(text)
             text = text or "new text"
             tabButton.Text = text
@@ -3547,20 +3064,18 @@ function library:Init(key)
         end
         return Components
     end
-    --
+
     function TabLibrary:Remove()
         screen:Destroy()
 
         return TabLibrary
     end
-    --
     function TabLibrary:Text(text)
         text = text or "new text"
         headerLabel.Text = text
 
         return TabLibrary
     end
-    --
     function TabLibrary:UpdateKeybind(new)
         new = new or key
         key = new
